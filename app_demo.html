@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>昭通月中桂 - 天麻美食</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #D4A574;
+            --primary-dark: #B8956A;
+            --primary-light: #E8D5C4;
+            --bg-warm: #FDF8F3;
+            --text-dark: #3D3D3D;
+            --text-light: #7A7A7A;
+            --white: #FFFFFF;
+            --shadow: 0 4px 20px rgba(180, 140, 100, 0.15);
+            --border: #E8DDD4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-warm);
+            color: var(--text-dark);
+            min-height: 100vh;
+            max-width: 430px;
+            margin: 0 auto;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            min-height: 100vh;
+            padding-bottom: 70px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 20px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px 20px;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+
+        .nav-item i {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item span {
+            font-size: 11px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 30px 20px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -30%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .banner h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 20px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 16px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .carousel {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .carousel-slide .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 40px 20px 20px;
+            color: white;
+        }
+
+        .carousel-slide .slide-content h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .carousel-slide .slide-content p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: white;
+            width: 20px;
+            border-radius: 4px;
+        }
+
+        .company-intro {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .company-intro h3 {
+            font-size: 16px;
+            margin-bottom: 12px;
+            color: var(--primary-dark);
+        }
+
+        .company-intro p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        .company-intro .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 10px;
+            margin-right: 8px;
+        }
+
+        .category-tabs {
+            display: flex;
+            background: var(--white);
+            padding: 15px 10px;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .category-tab {
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 13px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            background: var(--white);
+            color: var(--text-light);
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .product-list {
+            padding: 15px;
+            padding-bottom: 80px;
+        }
+
+        .shop-product {
+            display: flex;
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+        }
+
+        .shop-product img {
+            width: 110px;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .shop-product-info {
+            flex: 1;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .shop-product-info h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .shop-product-info p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .shop-product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .shop-product .price {
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .add-cart-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .add-cart-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: 10px;
+            background: #FF6B6B;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .float-cart {
+            position: fixed;
+            bottom: 85px;
+            right: 15px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            box-shadow: 0 4px 20px rgba(180, 140, 100, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            transition: all 0.3s;
+        }
+
+        .float-cart:hover {
+            transform: scale(1.1);
+        }
+
+        .float-cart i {
+            color: white;
+            font-size: 24px;
+        }
+
+        .float-cart .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #FF6B6B;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.5);
+            margin-bottom: 12px;
+            object-fit: cover;
+        }
+
+        .profile-header h2 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .profile-header p {
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .stats-card {
+            display: flex;
+            background: var(--white);
+            border-radius: 16px;
+            margin: -30px 20px 20px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .stat-item {
+            flex: 1;
+            text-align: center;
+        }
+
+        .stat-item .num {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .stat-item .label {
+            font-size: 12px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .menu-section {
+            background: var(--white);
+            margin: 0 20px 20px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background: var(--bg-warm);
+        }
+
+        .menu-item i {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .menu-item span {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .menu-item .arrow {
+            color: var(--text-light);
+        }
+
+        .order-card {
+            background: var(--white);
+            border-radius: 16px;
+            margin: 0 20px 15px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .order-header .order-id {
+            color: var(--text-light);
+        }
+
+        .order-header .order-status {
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+
+        .order-item-info h4 {
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .order-item-info p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        .cart-modal {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: var(--white);
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.15);
+            z-index: 1001;
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .cart-modal.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateX(-50%) translateY(100%); }
+            to { transform: translateX(-50%) translateY(0); }
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-header h3 {
+            font-size: 16px;
+        }
+
+        .cart-header .clear-cart {
+            color: var(--text-light);
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            max-height: 350px;
+            overflow-y: auto;
+            padding: 0 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-right: 12px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-info .price {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary-light);
+        }
+
+        .cart-item-qty {
+            font-size: 14px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-total {
+            font-size: 14px;
+        }
+
+        .cart-total .total-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-left: 8px;
+        }
+
+        .checkout-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+
+        .cart-overlay.show {
+            display: block;
+        }
+
+        .product-modal {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            background: var(--white);
+            z-index: 1002;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .product-modal.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .product-modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .product-modal-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .product-modal-content {
+            padding: 20px;
+            margin-top: -30px;
+            position: relative;
+            background: var(--white);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .product-modal-content h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .product-modal-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .product-modal-desc {
+            font-size: 14px;
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .product-modal-add {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .product-modal-add:hover {
+            background: var(--primary-dark);
+        }
+
+        .toast {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 2000;
+            display: none;
+            animation: fadeInOut 2s ease;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0; }
+            15%, 85% { opacity: 1; }
+        }
+
+        .payment-modal {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 100%;
+            background: var(--white);
+            z-index: 1003;
+            display: none;
+        }
+
+        .payment-modal.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .payment-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .payment-header h2 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .payment-header .amount {
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .payment-content {
+            padding: 30px 20px;
+        }
+
+        .payment-method {
+            margin-bottom: 20px;
+        }
+
+        .payment-method h3 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option.active {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .payment-option i {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .payment-option span {
+            flex: 1;
+        }
+
+        .payment-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .payment-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .payment-success {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .payment-success i {
+            font-size: 60px;
+            color: #52c41a;
+            margin-bottom: 20px;
+        }
+
+        .payment-success h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .payment-success p {
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <div class="page active" id="homePage">
+            <div class="banner">
+                <h2>🌿 昭通月中桂</h2>
+                <p>源自云南昭通的高原天麻美食</p>
+            </div>
+            
+            <div class="section">
+                <div class="section-title">热门推荐</div>
+                <div class="carousel">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1558303136-40c068bac74d?w=800&h=600&fit=crop" alt="天麻鲜花饼">
+                            <div class="slide-content">
+                                <h3>天麻鲜花饼</h3>
+                                <p>花香四溢 传统工艺</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&h=600&fit=crop" alt="天麻酥">
+                            <div class="slide-content">
+                                <h3>天麻酥</h3>
+                                <p>酥脆可口 健康美味</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1605197136311-dba8a6c63d5c?w=800&h=600&fit=crop" alt="天麻绿豆糕">
+                            <div class="slide-content">
+                                <h3>天麻绿豆糕</h3>
+                                <p>清热解暑 传统风味</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=800&h=600&fit=crop" alt="天麻能量棒">
+                            <div class="slide-content">
+                                <h3>天麻能量棒</h3>
+                                <p>便携即食 能量补充</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-dots" id="carouselDots">
+                        <div class="carousel-dot active" data-index="0"></div>
+                        <div class="carousel-dot" data-index="1"></div>
+                        <div class="carousel-dot" data-index="2"></div>
+                        <div class="carousel-dot" data-index="3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关于我们</div>
+                <div class="company-intro">
+                    <h3>昭通月中桂有限公司</h3>
+                    <p>昭通月中桂是一家专注于天麻深加工的企业，位于云南省昭通市。我们致力于将高原天麻转化为健康美味的食品，让更多人品尝到大自然的馈赠。</p>
+                    <span class="tag">天麻深加工专家</span>
+                    <span class="tag">云南昭通</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="shopPage">
+            <div class="header">
+                <h1>商品选购</h1>
+            </div>
+            
+            <div class="category-tabs">
+                <div class="category-tab active" data-category="daily">休闲日常</div>
+                <div class="category-tab" data-category="gift">礼盒旅游</div>
+            </div>
+
+            <div class="product-list" id="productList"></div>
+
+            <div class="float-cart" id="floatCart" onclick="showCartModal()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="floatCartCount">0</span>
+            </div>
+        </div>
+
+        <div class="page" id="profilePage">
+            <div class="profile-header">
+                <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&h=200&fit=crop" alt="头像" class="avatar">
+                <h2>天麻爱好者</h2>
+                <p>积分：1280</p>
+            </div>
+
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="num">3</div>
+                    <div class="label">待收货</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">5</div>
+                    <div class="label">待发货</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">12</div>
+                    <div class="label">已完成</div>
+                </div>
+                <div class="stat-item">
+                    <div class="num">2</div>
+                    <div class="label">退款/售后</div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-item">
+                    <i class="fas fa-gift"></i>
+                    <span>我的订单</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>收货地址</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-coins"></i>
+                    <span>积分商城</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-heart"></i>
+                    <span>我的收藏</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+                <div class="menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>设置</span>
+                    <i class="fas fa-chevron-right arrow"></i>
+                </div>
+            </div>
+
+            <div class="section-title" style="padding: 0 20px;">最近订单</div>
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-id">订单号：20260420001</span>
+                    <span class="order-status">待发货</span>
+                </div>
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=200&h=200&fit=crop" alt="天麻绿豆糕">
+                    <div class="order-item-info">
+                        <h4>天麻绿豆糕 × 2</h4>
+                        <p>¥57.6</p>
+                    </div>
+                </div>
+            </div>
+            <div class="order-card">
+                <div class="order-header">
+                    <span class="order-id">订单号：20260415002</span>
+                    <span class="order-status">已完成</span>
+                </div>
+                <div class="order-item">
+                    <img src="https://images.unsplash.com/photo-1558303136-40c068bac74d?w=200&h=200&fit=crop" alt="天麻鲜花饼">
+                    <div class="order-item-info">
+                        <h4>天麻鲜花饼礼盒装 × 1</h4>
+                        <p>¥128.0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <div class="nav-item active" data-page="home">
+                <i class="fas fa-home"></i>
+                <span>首页</span>
+            </div>
+            <div class="nav-item" data-page="shop">
+                <i class="fas fa-store"></i>
+                <span>购物</span>
+            </div>
+            <div class="nav-item" data-page="profile">
+                <i class="fas fa-user"></i>
+                <span>我的</span>
+            </div>
+        </div>
+
+        <div class="cart-overlay" id="cartOverlay" onclick="closeCartModal()"></div>
+        <div class="cart-modal" id="cartModal">
+            <div class="cart-header">
+                <h3>购物车</h3>
+                <span class="clear-cart" onclick="clearCart()">清空</span>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    合计：<span class="total-price" id="cartTotal">¥0</span>
+                </div>
+                <button class="checkout-btn" onclick="showPaymentModal()">结算</button>
+            </div>
+        </div>
+
+        <div class="product-modal" id="productModal">
+            <div class="product-modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <img class="product-modal-image" id="modalImage" src="" alt="">
+            <div class="product-modal-content">
+                <h2 id="modalName"></h2>
+                <div class="product-modal-price" id="modalPrice"></div>
+                <p class="product-modal-desc" id="modalDesc"></p>
+                <button class="product-modal-add" id="modalAddBtn">
+                    <i class="fas fa-cart-plus"></i>
+                    加入购物车
+                </button>
+            </div>
+        </div>
+
+        <div class="payment-modal" id="paymentModal">
+            <div class="payment-header" id="paymentHeader">
+                <h2>确认支付</h2>
+                <div class="amount" id="paymentAmount">¥0</div>
+            </div>
+            <div class="payment-content" id="paymentContent">
+                <div class="payment-method">
+                    <h3>选择支付方式</h3>
+                    <div class="payment-option active" data-method="wechat">
+                        <i class="fab fa-weixin"></i>
+                        <span>微信支付</span>
+                    </div>
+                    <div class="payment-option" data-method="alipay">
+                        <i class="fab fa-alipay"></i>
+                        <span>支付宝</span>
+                    </div>
+                    <div class="payment-option" data-method="card">
+                        <i class="fas fa-credit-card"></i>
+                        <span>银行卡支付</span>
+                    </div>
+                </div>
+                <button class="payment-btn" onclick="processPayment()">立即支付</button>
+            </div>
+            <div class="payment-success" id="paymentSuccess" style="display: none;">
+                <i class="fas fa-check-circle"></i>
+                <h3>支付成功</h3>
+                <p>您的订单已成功支付</p>
+                <button class="payment-btn" onclick="closePaymentModal()">完成</button>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script>
+        const products = {
+            daily: [
+                { id: 1, name: '天麻能量棒', price: 15.8, desc: '精选云南高原天麻，搭配优质坚果，口感酥脆，能量满满。适合工作学习间隙补充能量，是健康零食的首选。', image: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=800&h=800&fit=crop' },
+                { id: 2, name: '天麻鲜花饼', price: 18.8, desc: '采用新鲜玫瑰花瓣与天麻粉精心制作，外皮酥脆，内馅香甜，花香四溢。传统工艺与现代健康理念的完美结合。', image: 'https://images.unsplash.com/photo-1558303136-40c068bac74d?w=800&h=800&fit=crop' },
+                { id: 3, name: '天麻酥', price: 22.8, desc: '天麻与传统酥点结合，层层酥脆，入口即化。甜而不腻，香气浓郁，是下午茶的绝佳搭配。', image: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800&h=800&fit=crop' }
+            ],
+            gift: [
+                { id: 4, name: '天麻鲜花饼礼盒装', price: 128.0, desc: '精美礼盒包装，内含12枚天麻鲜花饼。送礼体面过人，品质卓越。是送给亲友、客户的高端伴手礼首选。', image: 'https://images.unsplash.com/photo-1558303136-40c068bac74d?w=800&h=800&fit=crop' }
+            ]
+        };
+
+        let cart = [];
+        let currentCategory = 'daily';
+        let currentSlide = 0;
+        let carouselInterval;
+        let selectedProductForModal = null;
+
+        carouselInterval = setInterval(nextSlide, 2000);
+
+        function nextSlide() {
+            const totalSlides = 4;
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const track = document.getElementById('carouselTrack');
+            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        document.querySelectorAll('.carousel-dot').forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.dataset.index);
+                updateCarousel();
+                clearInterval(carouselInterval);
+                carouselInterval = setInterval(nextSlide, 2000);
+            });
+        });
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const page = item.dataset.page;
+                switchPage(page);
+            });
+        });
+
+        function switchPage(page) {
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+            
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            
+            if (page === 'home') {
+                document.getElementById('homePage').classList.add('active');
+            } else if (page === 'shop') {
+                document.getElementById('shopPage').classList.add('active');
+                renderProducts();
+            } else if (page === 'profile') {
+                document.getElementById('profilePage').classList.add('active');
+            }
+        }
+
+        document.querySelectorAll('.category-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCategory = tab.dataset.category;
+                renderProducts();
+            });
+        });
+
+        function renderProducts() {
+            const productList = document.getElementById('productList');
+            const productData = products[currentCategory];
+            
+            productList.innerHTML = productData.map(product => `
+                <div class="shop-product" onclick="showProductModal(${product.id})">
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="shop-product-info">
+                        <div>
+                            <h3>${product.name}</h3>
+                            <p>${product.desc.substring(0, 30)}...</p>
+                        </div>
+                        <div class="shop-product-bottom">
+                            <span class="price">¥${product.price.toFixed(1)}</span>
+                            <button class="add-cart-btn" onclick="event.stopPropagation(); addToCart(${product.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showProductModal(productId) {
+            const allProducts = [...products.daily, ...products.gift];
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            selectedProductForModal = product;
+            document.getElementById('modalImage').src = product.image;
+            document.getElementById('modalName').textContent = product.name;
+            document.getElementById('modalPrice').textContent = '¥' + product.price.toFixed(1);
+            document.getElementById('modalDesc').textContent = product.desc;
+            
+            document.getElementById('modalAddBtn').onclick = () => {
+                addToCart(product.id);
+                closeProductModal();
+            };
+            
+            document.getElementById('productModal').classList.add('show');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('show');
+            selectedProductForModal = null;
+        }
+
+        function addToCart(productId) {
+            const allProducts = [...products.daily, ...products.gift];
+            const product = allProducts.find(p => p.id === productId);
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartBadge();
+            showToast('已加入购物车');
+        }
+
+        function updateCartBadge() {
+            const count = document.getElementById('floatCartCount');
+            const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+            count.textContent = totalQty;
+            count.style.display = totalQty > 0 ? 'flex' : 'none';
+        }
+
+        function showCartModal() {
+            renderCartItems();
+            document.getElementById('cartModal').classList.add('show');
+            document.getElementById('cartOverlay').style.display = 'block';
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.remove('show');
+            document.getElementById('cartOverlay').style.display = 'none';
+        }
+
+        function renderCartItems() {
+            const cartItems = document.getElementById('cartItems');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-light);">购物车是空的</div>';
+                document.getElementById('cartTotal').textContent = '¥0';
+                return;
+            }
+            
+            cartItems.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span class="price">¥${item.price.toFixed(1)}</span>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="qty-btn" onclick="updateQty(${item.id}, -1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <span class="cart-item-qty">${item.quantity}</span>
+                        <button class="qty-btn" onclick="updateQty(${item.id}, 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('cartTotal').textContent = '¥' + total.toFixed(1);
+        }
+
+        function updateQty(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    cart = cart.filter(i => i.id !== productId);
+                }
+            }
+            updateCartBadge();
+            renderCartItems();
+            
+            if (cart.length === 0) {
+                closeCartModal();
+            }
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartBadge();
+            renderCartItems();
+            closeCartModal();
+            showToast('购物车已清空');
+        }
+
+        function showPaymentModal() {
+            if (cart.length === 0) {
+                showToast('购物车是空的');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('paymentAmount').textContent = '¥' + total.toFixed(1);
+            
+            document.getElementById('paymentContent').style.display = 'block';
+            document.getElementById('paymentSuccess').style.display = 'none';
+            document.getElementById('paymentModal').classList.add('show');
+            closeCartModal();
+        }
+
+        document.querySelectorAll('.payment-option').forEach(option => {
+            option.addEventListener('click', () => {
+                document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+                option.classList.add('active');
+            });
+        });
+
+        function processPayment() {
+            document.getElementById('paymentContent').style.display = 'none';
+            document.getElementById('paymentSuccess').style.display = 'block';
+            
+            cart = [];
+            updateCartBadge();
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').classList.remove('show');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        renderProducts();
+    </script>
+</body>
+</html>
